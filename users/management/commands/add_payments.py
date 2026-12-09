@@ -29,8 +29,8 @@ class Command(BaseCommand):
         )
 
         # Создаем тестовый платеж за курс
-#       payment = Payments.objects.create(
-#            user=user, paid_course=course, payment_amount=15000.00, payment_type=Payments.CASH)
+        #       payment = Payments.objects.create(
+        #            user=user, paid_course=course, payment_amount=15000.00, payment_type=Payments.CASH)
 
         self.stdout.write(
             self.style.SUCCESS(f'Успешно создан тестовый платеж для {user.email} за курс "{course.name}"!')
