@@ -18,10 +18,7 @@ def deactivate_inactive_users():
     # Находим пользователей, у которых:
     # 1. Аккаунт активен (is_active=True)
     # 2. last_login заполнен и меньше, чем месяц назад
-    inactive_users = User.objects.filter(
-        is_active=True,
-        last_login__lt=one_month_ago
-    )
+    inactive_users = User.objects.filter(is_active=True, last_login__lt=one_month_ago)
 
     count = inactive_users.count()
     if count > 0:
