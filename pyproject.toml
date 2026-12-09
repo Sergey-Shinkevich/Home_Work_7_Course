@@ -63,6 +63,7 @@ exclude = '''
 [tool.isort]
 # максимальная длина строки
 line_length = 119
+profile = "black"
 
 [tool.poetry]
 package-mode = false
