@@ -22,7 +22,8 @@ dependencies = [
     "eventlet (>=0.41.3,<0.42.0)",
     "celery-types (>=0.26.0,<0.27.0)",
     "redis (>=8.1.0,<9.0.0)",
-    "django-celery-beat (>=2.9.0,<3.0.0)"
+    "django-celery-beat (>=2.9.0,<3.0.0)",
+    "gunicorn (>=27.0.1,<28.0.0)"
 ]
 
 
@@ -62,3 +63,7 @@ exclude = '''
 [tool.isort]
 # максимальная длина строки
 line_length = 119
+profile = "black"
+
+[tool.poetry]
+package-mode = false

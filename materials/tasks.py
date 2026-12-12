@@ -16,18 +16,18 @@ def send_course_update_email(course_id):
         return
 
     # Находим всех подписчиков именно этого курса
-    subscriptions = Subscription.objects.filter(course=course).select_related('user')
+    subscriptions = Subscription.objects.filter(course=course).select_related("user")
 
     recipient_list = [sub.user.email for sub in subscriptions if sub.user.email]
 
     if not recipient_list:
         return
 
-    subject = f'Обновление материалов курса: {course.name}'
+    subject = f"Обновление материалов курса: {course.name}"
     message = (
-        f'Здравствуйте!\n\n'
+        f"Здравствуйте!\n\n"
         f'Материалы по курсу "{course.name}" были обновлены. '
-        f'Заходите на платформу, чтобы ознакомиться с изменениями.'
+        f"Заходите на платформу, чтобы ознакомиться с изменениями."
     )
 
     send_mail(

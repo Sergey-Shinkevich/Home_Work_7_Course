@@ -34,7 +34,8 @@ class PaymentsViewSet(viewsets.ModelViewSet):
 
     @extend_schema(
         summary="Создание платежа в Stripe",
-        description="Создает запись о платеже в БД, регистрирует продукт, цену и сессию в Stripe и возвращает URL для оплаты.",
+        description="Создает запись о платеже в БД, регистрирует продукт, цену и сессию "
+        "в Stripe и возвращает URL для оплаты.",
     )
     def perform_create(self, serializer):
         """При создании платежа автоматически привязываем текущего пользователя
@@ -119,4 +120,3 @@ class UserViewSet(viewsets.ModelViewSet):
             # Просмотр списка и детальной информации — любому авторизованному
             permission_classes = [IsAuthenticated]
         return [permission() for permission in permission_classes]
-

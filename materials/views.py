@@ -10,8 +10,12 @@ from rest_framework.views import APIView
 
 from materials.models import Course, Lesson, Subscription
 from materials.paginators import MaterialsPaginator
-from materials.serializers import (CourseSerializer, LessonSerializer, SubscriptionRequestSerializer,
-                                   SubscriptionResponseSerializer)
+from materials.serializers import (
+    CourseSerializer,
+    LessonSerializer,
+    SubscriptionRequestSerializer,
+    SubscriptionResponseSerializer,
+)
 from materials.tasks import send_course_update_email
 from users.permissions import IsModerator, IsOwner
 
@@ -32,7 +36,7 @@ class CourseViewSet(viewsets.ModelViewSet):
         и запуска Celery-задачи на рассылку писем.
         """
         # Получаем объект курса ДО сохранения (чтобы узнать старый updated_at)
-        course = serializer.instance#
+        course = serializer.instance  #
 
         # Запоминаем старое время обновления (или текущее, если его не было)
         old_updated_at = course.updated_at
@@ -49,7 +53,7 @@ class CourseViewSet(viewsets.ModelViewSet):
 
             # Обновление поля updated_at в базе:
             updated_course.updated_at = now
-            updated_course.save(update_fields=['updated_at'])
+            updated_course.save(update_fields=["updated_at"])
 
     def get_permissions(self):
         """Настройка прав доступа в зависимости от действия."""
@@ -114,9 +118,7 @@ class LessonUpdateAPIView(generics.UpdateAPIView):
 
                 # Обновляем время изменения курса
                 course.updated_at = now
-                course.save(update_fields=['updated_at'])
-
-
+                course.save(update_fields=["updated_at"])
 
 
 class LessonDestroyAPIView(generics.DestroyAPIView):
